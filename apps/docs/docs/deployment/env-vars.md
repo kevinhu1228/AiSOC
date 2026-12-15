@@ -426,6 +426,23 @@ vault-encrypted, not read from the environment.
 
 ---
 
+## Fusion service (`services/fusion`)
+
+Source: [`services/fusion/app/`](https://github.com/beenuar/AiSOC/tree/main/services/fusion/app)
+
+Promotion of vendor findings. An OCSF *Findings* event (class 2000 to 2999) is
+already an alert in the source product's judgment, so it is promoted without
+passing a detection rule, but only at or above a severity floor: a vendor's
+own Informational findings stay in the event lake. A finding with no severity
+(or `severity_id` 0, Unknown) is still promoted.
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `AISOC_FINDINGS_MIN_SEVERITY_ID` | `2` (Low) | Minimum OCSF `severity_id` (1 Informational to 6 Fatal) a Findings event needs to become an alert. `1` restores promoting every finding. |
+| `AISOC_FINDINGS_MIN_SEVERITY_BY_CONNECTOR` | — | Per-connector-type override, `type=id,type=id` (for example `qualys=4,crowdstrike_falcon=2`). |
+
+---
+
 ## Realtime service (`services/realtime`)
 
 Source: [`services/realtime/src/index.ts`](https://github.com/beenuar/AiSOC/blob/main/services/realtime/src/index.ts)
